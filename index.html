@@ -1328,6 +1328,9 @@ function setTrack(track, updateURL = true){
   if(!Object.prototype.hasOwnProperty.call(CONTENT, track)) track = 'robotics';
   currentTrack = track;
   for(const key of ['robotics','mech','automation']) document.body.classList.toggle('track-'+key, track===key);
+  const tabs = Array.from(document.querySelectorAll('.track-switch button'));
+  const before = new Map(tabs.map(tab=>[tab,tab.getBoundingClientRect()]));
+  tabs.forEach(tab=>tab.getAnimations().forEach(animation=>animation.cancel()));
   for(const [key,id] of [['robotics','btnRobotics'],['mech','btnMech'],['automation','btnAutomation']]){
     const button = document.getElementById(id);
     button.classList.toggle('active', track===key);
@@ -1335,11 +1338,27 @@ function setTrack(track, updateURL = true){
     button.setAttribute('aria-selected', String(track===key));
     button.setAttribute('role','tab');
   }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    tabs.forEach(tab=>{
+      const after = tab.getBoundingClientRect();
+      const previous = before.get(tab);
+      const dx = previous.left-after.left, dy = previous.top-after.top;
+      if(dx || dy) tab.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
+    });
+  }
   document.getElementById('design-automation').hidden = track !== 'automation';
   document.getElementById('projects').hidden = track === 'automation';
   const projectsLink = document.querySelector('.nav-menu a[href="#projects"], .nav-menu a[href="#design-automation"]');
   if(projectsLink) projectsLink.href = track === 'automation' ? '#design-automation' : '#projects';
   renderTrack(track);
+  if(updateURL && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.hero, #about, #skills, #experience, #projects, #design-automation').forEach(el=>{
+      if(!el.hidden){
+        el.getAnimations().forEach(animation=>animation.cancel());
+        el.animate([{opacity:.55,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
+      }
+    });
+  }
   if(track === 'automation'){
     for(const id of ['resumeBtn','resumeContact']) document.getElementById(id).removeAttribute('download');
   }
