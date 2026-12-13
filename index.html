@@ -369,7 +369,7 @@
       <p class="hero-sub" id="heroSub"></p>
       <div class="hero-meta" id="heroMeta"></div>
       <div class="hero-actions">
-        <a href="#projects" class="btn primary">View projects
+        <a id="heroProjectsBtn" href="#projects" class="btn primary">View projects
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a href="https://drive.google.com/file/d/1LYsrogpzAHUAWI0NPIGfqnOsnSUKMtli/view" class="btn outline" id="resumeBtn" target="_blank" rel="noopener">Resume</a>
@@ -1438,6 +1438,7 @@ function setTrack(track, updateURL = true){
   document.getElementById('projects').hidden = track === 'automation';
   const projectsLink = document.querySelector('.nav-menu a[href="#projects"], .nav-menu a[href="#design-automation"]');
   if(projectsLink) projectsLink.href = track === 'automation' ? '#design-automation' : '#projects';
+  document.getElementById('heroProjectsBtn').href = track === 'automation' ? '#design-automation' : '#projects';
   renderTrack(track);
   if(updateURL && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.querySelectorAll('.hero, #about, #skills, #experience, #projects, #design-automation').forEach(el=>{
