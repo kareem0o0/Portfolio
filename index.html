@@ -372,7 +372,7 @@
         <a href="#projects" class="btn primary">View projects
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="Resume/Kareem_Salah_Robotics_Engineer (2).pdf" class="btn outline" id="resumeBtn" target="_blank" rel="noopener">Resume</a>
+        <a href="https://drive.google.com/file/d/1LYsrogpzAHUAWI0NPIGfqnOsnSUKMtli/view" class="btn outline" id="resumeBtn" target="_blank" rel="noopener">Resume</a>
         <a href="#contact" class="btn outline">Get in touch</a>
       </div>
     </div>
@@ -516,7 +516,7 @@
         <div><div class="c-k">GitHub</div><div class="c-v">github.com/kareem0o0</div></div>
         <span class="arr">↗</span>
       </a>
-      <a href="Resume/Kareem_Salah_Robotics_Engineer (2).pdf" id="resumeContact" target="_blank" rel="noopener">
+      <a href="https://drive.google.com/file/d/1LYsrogpzAHUAWI0NPIGfqnOsnSUKMtli/view" id="resumeContact" target="_blank" rel="noopener">
         <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></span>
         <div><div class="c-k">Resume</div><div class="c-v" id="resumeContactLabel">Robotics engineer PDF</div></div>
         <span class="arr">↗</span>
@@ -770,7 +770,7 @@ const CONTENT = {
     sub: 'Robotics software engineer building ROS-based navigation stacks, perception pipelines, and control systems — backed by a strong mechanical-design foundation.',
     contactLead: 'Open to roles and collaborations in robotics, autonomous systems, and mechatronics. Email is the fastest way to reach me.',
     meta: ['ROS / ROS2 · C++ / Python', 'SLAM · Motion Planning', 'Open to opportunities'],
-    resume: 'Resume/Kareem_Salah_Robotics_Engineer (2).pdf',
+    resume: 'https://drive.google.com/file/d/1LYsrogpzAHUAWI0NPIGfqnOsnSUKMtli/view',
     resumeLabel: 'Robotics engineer PDF',
     aboutTitle: 'Engineer across software & hardware',
     aboutNote: 'Software-first robotics, grounded in real mechanical hardware.',
@@ -816,7 +816,7 @@ const CONTENT = {
     sub: 'Mechanical design engineer focused on product development, CAD automation, design-for-manufacture, and vehicle systems.',
     contactLead: 'Open to roles and collaborations in mechanical design, product development, CAD automation, and vehicle systems. Email is the fastest way to reach me.',
     meta: ['SOLIDWORKS (CSWP)','DFM & DFA · Rotating Machines','Open to opportunities'],
-    resume: 'Resume/kareem_salah_mechanical (1).pdf',
+    resume: 'https://drive.google.com/file/d/1HK-OR7cxWhssg_M48VY9ExbCFXR_ajZI/view',
     resumeLabel: 'Mechanical engineer PDF',
     aboutTitle: 'Mechanical ideas, engineered for manufacture.',
     aboutNote: 'Vehicle systems, product design, and automating the design pipeline.',
@@ -1196,9 +1196,9 @@ function renderTrack(track){
   document.getElementById('contactLead').textContent = c.contactLead;
   document.getElementById('glRole').textContent = c.role;
   document.getElementById('resumeBtn').href = c.resume;
-  document.getElementById('resumeBtn').setAttribute('download', c.resume.split('/').pop());
+  document.getElementById('resumeBtn').removeAttribute('download');
   document.getElementById('resumeContact').href = c.resume;
-  document.getElementById('resumeContact').setAttribute('download', c.resume.split('/').pop());
+  document.getElementById('resumeContact').removeAttribute('download');
   document.getElementById('resumeContactLabel').textContent = c.resumeLabel;
 
   document.getElementById('heroMeta').innerHTML =
