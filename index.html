@@ -320,6 +320,19 @@
   @media (max-width: 560px) { .m-content { padding: 24px 22px 28px; } .m-cs { grid-template-columns: 1fr; } .inline-media-viewer.image-view img { max-height: min(66vh, 620px); } .inline-media-viewer.video-view { height: min(58vh, 520px); } .inline-media-viewer.video-view.portrait { width: min(100%, 330px); height: min(62vh, 580px); } .inline-media-actions { justify-content: stretch; } .inline-media-actions a { flex: 1; text-align: center; } .m-ph-grid { grid-template-columns: repeat(2,1fr); } }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .project-card.reveal { opacity: 1; transform: none; } }
+
+  body.track-automation { --accent:#6654a3; --accent-d:#504083; --accent-soft:#eeeaf7; }
+  body.dark.track-automation { --accent:#b3a0ef; --accent-d:#c9baf7; --accent-soft:#29243b; }
+  [hidden] { display:none !important; }
+  @media (max-width: 1250px) { .nav-menu { display:none; } }
+  @media (max-width: 680px) {
+    nav { flex-wrap:wrap; padding:9px 14px; gap:8px; }
+    .nav-right { width:100%; justify-content:space-between; }
+    .track-switch { flex:1; }
+    .track-switch button { flex:1; padding:7px 5px; font-size:.66rem; }
+    .hero { padding-top:150px; }
+  }
+
 </style>
 </head>
 <body class="track-robotics dark">
@@ -332,7 +345,6 @@
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
-    <a href="#design-automation">Automation</a>
     <a href="#administrative">Leadership</a>
     <a href="#certs">Certificates</a>
   </div>
@@ -340,6 +352,7 @@
     <div class="track-switch" role="tablist" aria-label="Focus track">
       <button id="btnRobotics" class="active" onclick="setTrack('robotics')">Robotics</button>
       <button id="btnMech" onclick="setTrack('mech')">Mechanical</button>
+      <button id="btnAutomation" onclick="setTrack('automation')">Design Automation</button>
     </div>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">
       <span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
@@ -356,7 +369,6 @@
       <p class="hero-sub" id="heroSub"></p>
       <div class="hero-meta" id="heroMeta"></div>
       <div class="hero-actions">
-      <a class="btn outline" href="#design-automation">Design Automation &amp; AI</a>
         <a href="#projects" class="btn primary">View projects
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -421,7 +433,7 @@
 </section>
 
 <!-- ===================== PROJECTS ===================== -->
-<section class="block" id="design-automation" style="scroll-margin-top:80px">
+<section class="block" id="design-automation" hidden style="scroll-margin-top:80px">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Engineering software — Featured work</span><h2>Design Automation &amp; AI</h2></div>
@@ -440,7 +452,6 @@
       <article class="skill-card"><span class="eyebrow" style="margin-bottom:12px">06 / Industrial integration</span><h3>PDM and deliverables</h3><p style="color:var(--ink-soft);font-size:.91rem;margin-bottom:16px">Connect generated engineering models and drawings to PDM workflows, metadata and automated PDF/DXF exports.</p><div class="tags"><span>SOLIDWORKS PDM</span><span>Metadata</span><span>PDF / DXF</span></div></article>
     </div>
     <p class="note" style="color:var(--ink-soft);font-size:.85rem;margin-top:24px">Industrial work is described at a capability level; proprietary models, source code and customer data are not published.</p>
-    <div class="hero-actions"><a class="btn primary" href="https://drive.google.com/file/d/1r-PljUSVy6LxMkrTjAZITsWW5NCgRoGn/view" target="_blank" rel="noopener noreferrer">Engineering Automation Resume ↗</a></div>
   </div>
 </section>
 
@@ -664,6 +675,94 @@ const WORK_LOGOS = {
    TRACK CONTENT (hero / about / skills / experience)
    ==================================================================== */
 const CONTENT = {
+  automation: {
+  "role": "Design Automation Software Engineer",
+  "eyebrow": "Engineering Automation & AI · Cairo, Egypt",
+  "title": "Engineering knowledge, <em>turned into software.</em>",
+  "sub": "I develop rule-based CAD automation, engineering software and AI-integrated generation workflows for custom industrial products.",
+  "contactLead": "Open to engineering automation, CAD software and AI integration roles, including remote collaboration.",
+  "meta": [
+    "C# / .NET · SOLIDWORKS API",
+    "Parametric CAD · AI agents",
+    "Open to opportunities"
+  ],
+  "resume": "https://drive.google.com/file/d/1r-PljUSVy6LxMkrTjAZITsWW5NCgRoGn/view",
+  "resumeLabel": "Engineering Automation & AI PDF",
+  "aboutTitle": "Engineering meets software",
+  "aboutNote": "From design rules to repeatable engineering workflows.",
+  "aboutLead": "I turn <em>engineering knowledge into reusable software</em> that generates and validates CAD models and manufacturing documentation.",
+  "aboutText": [
+    "At Birr Machines, I develop C#/.NET applications for custom industrial motor design, including interconnected parameters, CAD generation, automated drawings and PDM integration.",
+    "I also develop optimized CAD generation tools and explore AI agents, reusable skills and MCP-based workflows for engineering automation."
+  ],
+  "skillsNote": "CAD APIs, engineering rules, software architecture and AI integration.",
+  "skills": [
+    {
+      "icon": "chip",
+      "title": "Engineering software",
+      "tags": [
+        "C#",
+        ".NET",
+        "WinForms",
+        "OOP",
+        "Git",
+        "API wrappers"
+      ]
+    },
+    {
+      "icon": "motor",
+      "title": "CAD automation",
+      "tags": [
+        "SOLIDWORKS API",
+        "Parametric models",
+        "Assemblies",
+        "Drawing API"
+      ]
+    },
+    {
+      "icon": "bolt",
+      "title": "Engineering integration",
+      "tags": [
+        "PDM",
+        "Validation",
+        "Logging",
+        "PDF / DXF"
+      ]
+    },
+    {
+      "icon": "robot",
+      "title": "AI workflows",
+      "tags": [
+        "AI integration",
+        "Agents",
+        "Reusable skills",
+        "MCP"
+      ]
+    }
+  ],
+  "expNote": "Industrial CAD automation and mechanical engineering.",
+  "experience": [
+    {
+      "when": "04/2026 — Present",
+      "role": "Design Automation Software Engineer",
+      "org": "Birr Machines",
+      "points": [
+        "Develop a C#/.NET application for automated industrial motor parts, assemblies and drawings.",
+        "Translate engineering rules into reusable generation logic and validation checks.",
+        "Build modular API wrappers, automated drawing layouts, PDM workflows and exports."
+      ]
+    },
+    {
+      "when": "01/2026 — 04/2026",
+      "role": "Mechanical Design Engineer",
+      "org": "Birr Machines",
+      "points": [
+        "Developed CAD models, assemblies and manufacturing drawings for custom rotating machines."
+      ]
+    }
+  ]
+},
+
   robotics: {
     role: 'Robotics Engineer',
     eyebrow: 'Robotics Engineer · Cairo, Egypt',
@@ -1132,7 +1231,7 @@ function renderTrack(track){
       </div>
     </div>`).join('');
 
-  renderProjects(track);
+  if(track !== 'automation') renderProjects(track);
 }
 
 function renderProjects(track){
@@ -1219,14 +1318,39 @@ function renderAdminGroups(){
 }
 
 /* ===== TRACK SWITCH ===== */
-function setTrack(track){
-  currentTrack = track;
-  document.body.classList.toggle('track-mech', track==='mech');
-  document.body.classList.toggle('track-robotics', track==='robotics');
-  document.getElementById('btnRobotics').classList.toggle('active', track==='robotics');
-  document.getElementById('btnMech').classList.toggle('active', track==='mech');
-  renderTrack(track);
+function trackFromURL(){
+  const value = new URLSearchParams(location.search).get('track');
+  if(value === 'mechanical' || value === 'mech') return 'mech';
+  if(value === 'automation' || value === 'design-automation') return 'automation';
+  return 'robotics';
 }
+function setTrack(track, updateURL = true){
+  if(!Object.prototype.hasOwnProperty.call(CONTENT, track)) track = 'robotics';
+  currentTrack = track;
+  for(const key of ['robotics','mech','automation']) document.body.classList.toggle('track-'+key, track===key);
+  for(const [key,id] of [['robotics','btnRobotics'],['mech','btnMech'],['automation','btnAutomation']]){
+    const button = document.getElementById(id);
+    button.classList.toggle('active', track===key);
+    button.setAttribute('aria-selected', String(track===key));
+    button.setAttribute('role','tab');
+  }
+  document.getElementById('design-automation').hidden = track !== 'automation';
+  document.getElementById('projects').hidden = track === 'automation';
+  const projectsLink = document.querySelector('.nav-menu a[href="#projects"], .nav-menu a[href="#design-automation"]');
+  if(projectsLink) projectsLink.href = track === 'automation' ? '#design-automation' : '#projects';
+  renderTrack(track);
+  if(track === 'automation'){
+    for(const id of ['resumeBtn','resumeContact']) document.getElementById(id).removeAttribute('download');
+  }
+  if(updateURL){
+    const url = new URL(location.href);
+    url.searchParams.set('track', track === 'mech' ? 'mechanical' : track);
+    url.hash = '';
+    if(url.href !== location.href) history.pushState(null,'',url);
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+}
+window.addEventListener('popstate', ()=>setTrack(trackFromURL(), false));
 
 /* ===== MODAL ===== */
 const overlay = document.getElementById('overlay');
@@ -1393,7 +1517,7 @@ window.addEventListener('scroll', ()=> nav.classList.toggle('scrolled', window.s
 /* ===== INIT ===== */
 renderAdminGroups();
 renderCertificates();
-renderTrack('robotics');
+setTrack(trackFromURL(), false);
 </script>
 </body>
 </html>
