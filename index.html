@@ -1331,6 +1331,7 @@ function setTrack(track, updateURL = true){
   for(const [key,id] of [['robotics','btnRobotics'],['mech','btnMech'],['automation','btnAutomation']]){
     const button = document.getElementById(id);
     button.classList.toggle('active', track===key);
+    button.style.order = track===key ? '-1' : '0';
     button.setAttribute('aria-selected', String(track===key));
     button.setAttribute('role','tab');
   }
